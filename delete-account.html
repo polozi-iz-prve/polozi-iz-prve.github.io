@@ -4,10 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Брисање налога – Положи из прве</title>
+
 <style>
 * {
     box-sizing: border-box;
 }
+
 body {
     margin: 0;
     padding: 24px 16px;
@@ -16,10 +18,12 @@ body {
     color: #163B60;
     line-height: 1.7;
 }
+
 .container {
     max-width: 760px;
     margin: auto;
 }
+
 header {
     background: #163B60;
     color: white;
@@ -28,63 +32,128 @@ header {
     border-radius: 20px;
     margin-bottom: 20px;
 }
+
 header h1 {
     margin: 0;
     font-size: 30px;
 }
+
 header p {
     margin: 8px 0 0;
 }
+
 main {
     background: white;
     border-radius: 20px;
     padding: 28px;
     box-shadow: 0 8px 30px rgba(22,59,96,0.07);
 }
+
 h2 {
     margin-top: 0;
     font-size: 25px;
 }
+
 h3 {
     margin-top: 28px;
     border-bottom: 1px solid #dce5ec;
     padding-bottom: 8px;
 }
+
 .info {
     background: #e8f1f7;
     padding: 16px;
     border-radius: 12px;
 }
+
 .warning {
     background: #fff4d6;
     padding: 16px;
     border-radius: 12px;
     margin: 20px 0;
 }
+
 .button {
     display: block;
+    width: 100%;
     background: #163B60;
     color: white;
     text-align: center;
     text-decoration: none;
+    font-family: inherit;
+    font-size: 15px;
     font-weight: bold;
     padding: 16px;
     border-radius: 12px;
-    margin: 24px 0;
+    border: 1px solid #163B60;
+    margin: 12px 0;
+    cursor: pointer;
+    line-height: 1.5;
 }
+
+.button:hover {
+    opacity: 0.88;
+}
+
+.secondary {
+    background: #e8f1f7;
+    color: #163B60;
+    border-color: #e8f1f7;
+}
+
+.outline {
+    background: white;
+    color: #163B60;
+}
+
+.email-address {
+    text-align: center;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+#copy-status {
+    text-align: center;
+    color: #237a52;
+    font-weight: bold;
+}
+
 a {
     color: #163B60;
     overflow-wrap: anywhere;
 }
+
 footer {
     text-align: center;
     color: #64748b;
     font-size: 14px;
     margin-top: 24px;
 }
+
+@media (max-width: 480px) {
+    main {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .button {
+        font-size: 14px;
+        padding: 14px 10px;
+    }
+}
 </style>
 </head>
+
 <body>
+
 <div class="container">
 
 <header>
@@ -109,27 +178,56 @@ footer {
 <p>За брисање корисничког налога потребно је:</p>
 
 <ol>
-<li>Кликнути на дугме испод.</li>
+<li>Изабрати један од понуђених начина
+за подношење захтева.</li>
+
 <li>Послати захтев са имејл адресе која је
 коришћена за регистрацију налога.</li>
+
 <li>Сачекати потврду пријема захтева и
 евентуалну додатну проверу идентитета.</li>
 </ol>
 
-<a class="button"
-href="mailto:poloziizprve.podrska@gmail.com?subject=Захтев%20за%20брисање%20налога&amp;body=Желим%20да%20трајно%20обришем%20свој%20кориснички%20налог%20у%20апликацији%20Положи%20из%20прве.">
-ПОДНЕСИ ЗАХТЕВ ЗА БРИСАЊЕ НАЛОГА
+<a id="email-button" class="button"
+href="mailto:poloziizprve.podrska@gmail.com">
+ПОДНЕСИ ЗАХТЕВ ПУТЕМ ИМЕЈЛА
 </a>
 
-<p>Захтев можете послати и директно на:</p>
+<a id="gmail-button" class="button secondary"
+href="https://mail.google.com/mail/"
+target="_blank" rel="noopener noreferrer">
+ПОШАЉИ ПРЕКО GMAIL-А
+</a>
 
-<p>
-<a href="mailto:poloziizprve.podrska@gmail.com">
+<button type="button"
+class="button outline"
+id="copy-button">
+КОПИРАЈ ИМЕЈЛ АДРЕСУ
+</button>
+
+<p class="email-address" id="email-address">
 poloziizprve.podrska@gmail.com
-</a>
 </p>
 
-<p>Никада немојте слати своју лозинку.</p>
+<p id="copy-status" role="status"
+aria-live="polite"></p>
+
+<div class="info">
+Уколико се програм за електронску пошту
+не отвори, користите Gmail или копирајте
+наведену имејл адресу и пошаљите захтев
+путем свог сервиса за електронску пошту.
+</div>
+
+<p>
+У захтеву наведите да желите трајно
+брисање корисничког налога у апликацији
+„Положи из прве“.
+</p>
+
+<p><strong>
+Никада немојте слати своју лозинку.
+</strong></p>
 
 <h3>2. Који подаци се бришу?</h3>
 
@@ -137,16 +235,25 @@ poloziizprve.podrska@gmail.com
 
 <ul>
 <li>Име и презиме корисника.</li>
+
 <li>Адресу електронске поште.</li>
-<li>Кориснички налог и податке за
-аутентификацију.</li>
-<li>Историју учења и одговарања на питања.</li>
+
+<li>Кориснички налог и податке
+за аутентификацију.</li>
+
+<li>Историју учења и одговарања
+на питања.</li>
+
 <li>Остварени напредак по областима.</li>
-<li>Евиденцију грешака и додатног вежбања.</li>
+
+<li>Евиденцију грешака и додатног
+вежбања.</li>
+
 <li>Историју и резултате тестова.</li>
+
 <li>Податке о праву приступа апликацији,
-осим података чије је задржавање неопходно
-по закону.</li>
+осим података чије је задржавање
+неопходно по закону.</li>
 </ul>
 
 <h3>3. Последице брисања налога</h3>
@@ -161,7 +268,8 @@ poloziizprve.podrska@gmail.com
 
 <p>
 Брисање налога само по себи не представља
-захтев за повраћај новца за извршену куповину.
+захтев за повраћај новца за извршену
+куповину.
 </p>
 
 <h3>4. Рок за поступање</h3>
@@ -202,7 +310,9 @@ poloziizprve.podrska@gmail.com
 </p>
 
 <p>
-<a href="privacy.html">Политика приватности</a>
+<a href="privacy.html">
+Политика приватности
+</a>
 </p>
 
 <div class="info">
@@ -219,5 +329,70 @@ poloziizprve.podrska@gmail.com
 </footer>
 
 </div>
+
+<script>
+
+const email = "poloziizprve.podrska@gmail.com";
+
+const subject = "Захтев за брисање налога";
+
+const body =
+    "Поштовани,\n\n" +
+    "Желим да трајно обришем свој " +
+    "кориснички налог у апликацији " +
+    "„Положи из прве“ и повезане " +
+    "личне податке.\n\n" +
+    "Имејл адреса регистрованог налога: \n\n" +
+    "Молим вас да ме обавестите " +
+    "о завршетку поступка.\n\n" +
+    "Срдачан поздрав.";
+
+document.getElementById("email-button").href =
+    "mailto:" + email +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+
+document.getElementById("gmail-button").href =
+    "https://mail.google.com/mail/?view=cm&fs=1" +
+    "&to=" + encodeURIComponent(email) +
+    "&su=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+
+document.getElementById("copy-button")
+.addEventListener("click", async function () {
+
+    const status =
+        document.getElementById("copy-status");
+
+    try {
+
+        await navigator.clipboard.writeText(email);
+
+        status.textContent =
+            "Имејл адреса је успешно копирана.";
+
+    } catch (error) {
+
+        const range = document.createRange();
+
+        range.selectNodeContents(
+            document.getElementById("email-address")
+        );
+
+        const selection = window.getSelection();
+
+        selection.removeAllRanges();
+        selection.addRange(range);
+
+        status.textContent =
+            "Имејл адреса је означена. " +
+            "Копирајте је ручно.";
+
+    }
+
+});
+
+</script>
+
 </body>
 </html>
