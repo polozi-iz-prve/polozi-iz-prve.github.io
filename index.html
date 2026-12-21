@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="sr-Cyrl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Положи из прве</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            min-height: 100vh;
+            background: #EAF1F8;
+            font-family: Arial, sans-serif;
+            color: #163B60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 460px;
+        }
+
+        .header {
+            background: #163B60;
+            color: white;
+            border-radius: 20px;
+            padding: 28px 20px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            margin: 0 0 10px;
+            font-size: 30px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #DDEAF6;
+            font-size: 15px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 24px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(22,59,96,0.08);
+        }
+
+        .symbol {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            background: #EAF1F8;
+            color: #163B60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .symbol.success {
+            background: #E5F5EB;
+            color: #22965D;
+        }
+
+        .symbol.error {
+            background: #FDECEC;
+            color: #C0392B;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin: 0 0 16px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #52677B;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #E1E8F0;
+            margin: 24px 0;
+        }
+
+        .message {
+            background: #EAF1F8;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 24px;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 13px;
+            color: #52677B;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <h1>Положи из прве</h1>
+        <p>Твој пут до возачке дозволе</p>
+    </header>
+
+    <main class="card" aria-live="polite">
+
+        <div id="symbol" class="symbol">i</div>
+
+        <h2 id="title">Добро дошли!</h2>
+
+        <p id="description">
+            Званична страница апликације
+            „Положи из прве“.
+        </p>
+
+        <hr>
+
+        <p id="instruction">
+            За учење и припрему возачког испита
+            користите нашу мобилну апликацију.
+        </p>
+
+        <div class="message">
+            Срећно са припремом за возачки испит!
+        </div>
+
+    </main>
+
+    <footer>
+        Положи из прве © 2026
+    </footer>
+
+</div>
+
+<script>
+    const query = new URLSearchParams(
+        window.location.search
+    );
+
+    const fragment = new URLSearchParams(
+        window.location.hash.substring(1)
+    );
+
+    function getParameter(name) {
+        return fragment.get(name) || query.get(name);
+    }
+
+    const error = getParameter("error");
+    const errorCode = getParameter("error_code");
+    const errorDescription = getParameter("error_description");
+    const accessToken = getParameter("access_token");
+    const type = getParameter("type");
+
+    const symbol = document.getElementById("symbol");
+    const title = document.getElementById("title");
+    const description = document.getElementById("description");
+    const instruction = document.getElementById("instruction");
+
+    // Уклони параметре и токене из адресне траке.
+    window.history.replaceState(
+        null, "", window.location.pathname
+    );
+
+    if (error || errorCode || errorDescription) {
+
+        symbol.textContent = "!";
+        symbol.className = "symbol error";
+
+        title.textContent =
+            "Потврда није успела";
+
+        description.textContent =
+            "Линк за потврду је можда истекао, " +
+            "неважећи је или је већ искоришћен.";
+
+        instruction.textContent =
+            "Вратите се у апликацију и покушајте " +
+            "да се пријавите. Уколико не успете, " +
+            "обратите се корисничкој подршци.";
+
+    } else if (accessToken && type === "signup") {
+
+        symbol.textContent = "✓";
+        symbol.className = "symbol success";
+
+        title.textContent =
+            "Успешна регистрација!";
+
+        description.textContent =
+            "Ваша имејл адреса је успешно потврђена.";
+
+        instruction.textContent =
+            "Вратите се у апликацију „Положи из прве“ " +
+            "и пријавите се на свој налог.";
+
+    } else if (accessToken || getParameter("code")) {
+
+        title.textContent =
+            "Наставите у апликацији";
+
+        description.textContent =
+            "Захтев за аутентификацију је обрађен.";
+
+        instruction.textContent =
+            "Вратите се у апликацију и проверите " +
+            "да ли можете да се пријавите.";
+    }
+</script>
+
+</body>
+</html>
